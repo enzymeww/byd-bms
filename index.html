@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172723">
+  <meta name="description" content="通过低功耗蓝牙查看比亚迪骑行堡垒系列电池的 BMS 遥测数据。">
+  <title>Yaya BMS · 电池监测</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <aside class="rail">
+    <a class="brand" href="#overview">
+      <span class="brand-icon" aria-hidden="true"><i></i></span>
+      <span><strong>Yaya BMS</strong><small>骑行堡垒电池监测</small></span>
+    </a>
+    <nav aria-label="电池监测">
+      <a href="#overview" data-nav="overview"><span class="nav-icon grid-icon" aria-hidden="true"></span>总览</a>
+      <a href="#cells" data-nav="cells"><span class="nav-icon cells-icon" aria-hidden="true"></span>单体电压</a>
+      <a href="#thermal" data-nav="thermal"><span class="nav-icon thermal-icon" aria-hidden="true"></span>温度</a>
+      <a href="#device" data-nav="device"><span class="nav-icon device-icon" aria-hidden="true"></span>设备</a>
+    </nav>
+    <div class="rail-footer">
+      <div><i class="status-dot" id="rail-dot" data-tone="muted"></i><strong id="rail-status">未连接</strong></div>
+      <span id="rail-device">BLE · F403</span>
+    </div>
+  </aside>
+
+  <main class="workspace" id="main" tabindex="-1">
+    <div class="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="mobile-brand">Yaya BMS</p>
+          <h1 id="page-title">电池总览</h1>
+          <p class="page-description" id="page-description">查看电量、电压、电流和电池状态</p>
+        </div>
+        <div class="toolbar">
+          <button class="button button-secondary" type="button" id="demo-action">演示模式</button>
+          <button class="button button-primary" type="button" id="connect-action">连接电池</button>
+        </div>
+      </header>
+
+      <section class="connection-strip" aria-label="连接与数据状态">
+        <div class="status-line" role="status">
+          <i class="status-dot" id="status-dot" data-tone="muted"></i>
+          <strong id="status-label">未连接</strong>
+          <span id="status-message">连接后开始读取电池数据</span>
+        </div>
+        <span class="latest" id="latest"></span>
+      </section>
+      <noscript><p class="notice">请启用 JavaScript 后重新打开页面。</p></noscript>
+      <p class="notice" id="browser-notice" hidden></p>
+      <div id="view"></div>
+    </div>
+  </main>
+</body>
+</html>
